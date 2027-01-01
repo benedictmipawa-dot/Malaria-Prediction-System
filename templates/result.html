@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Malaria Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microscope"></i>
+            <span>Malaria Prediction System</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="/logout" class="nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    {% include "_notifications.html" %}
+
+    <div class="container">
+        <div class="result-card {% if positive %}danger{% else %}success{% endif %}">
+
+            <div class="result-icon">
+                {% if positive %}
+                    <i class="fa-solid fa-exclamation"></i>
+                {% else %}
+                    <i class="fa-solid fa-check"></i>
+                {% endif %}
+            </div>
+
+            <h2 class="result-title">{{ result }}</h2>
+            <p class="result-description">
+                {% if positive %}
+                    The model estimates a higher likelihood of malaria for this patient.
+                {% else %}
+                    The model estimates a lower likelihood of malaria for this patient.
+                {% endif %}
+            </p>
+
+            <div class="probability-box">
+                <div class="probability-label">Estimated Malaria Risk</div>
+                <div class="probability-value">{{ probability }}%</div>
+            </div>
+
+            <div class="info-summary">
+                <h4>What to do next</h4>
+                <p>{{ advice }}</p>
+            </div>
+
+            <div class="result-actions">
+                <a href="/download_report" target="_blank" class="btn-secondary">
+                    <i class="fa-solid fa-file-pdf"></i> View Report
+                </a>
+                <a href="/download_report?download=1" class="btn-primary">
+                    <i class="fa-solid fa-download"></i> Download Report
+                </a>
+            </div>
+
+            <div class="result-actions" style="margin-top: 12px;">
+                <a href="/predict_form" class="btn-primary">Make Another Prediction</a>
+                <a href="/" class="btn-secondary">Back to Home</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

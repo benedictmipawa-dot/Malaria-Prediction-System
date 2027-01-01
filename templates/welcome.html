@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Malaria Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="{{ url_for('home') }}">
+        <i class="fa-solid fa-microscope"></i>
+        <span>Malaria Prediction System</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('home') }}#how-it-works">How it works</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span class="nav-user"><i class="fa-regular fa-circle-user"></i> {{ session["username"] }}</span>
+          <a href="{{ url_for('logout') }}" class="nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    {% include "_notifications.html" %}
+
+    <main>
+      <section class="dashboard-hero">
+        <div class="dashboard-content">
+          <p class="welcome-tag">YOUR SCREENING DASHBOARD</p>
+          <h1 class="hero-title">Welcome back, {{ session["username"] }}.</h1>
+          <p class="hero-description">
+            Enter patient information to receive a machine-learning estimate of malaria risk.
+            The result is intended for screening support, not diagnosis.
+          </p>
+          <a href="{{ url_for('predict_form') }}" class="btn-primary">Start Prediction <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="dashboard-illustration" aria-hidden="true">
+          <div class="dashboard-icon-circle"><i class="fa-solid fa-microscope"></i></div>
+          <span class="dashboard-decoration decoration-one"></span>
+          <span class="dashboard-decoration decoration-two"></span>
+        </div>
+      </section>
+
+      <section class="features-grid dashboard-features">
+        <article class="feature-card">
+          <div class="icon-wrapper"><i class="fa-solid fa-clipboard-list"></i></div>
+          <h3>Simple Screening</h3>
+          <p>Provide the requested patient details through a guided form.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Instant Estimate</h3>
+          <p>Receive the model's estimated risk after submitting the form.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrapper"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>Download Report</h3>
+          <p>Save a PDF summary of your completed screening result.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

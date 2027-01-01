@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1B2A49" />
+    <title>Malaria Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="{{ url_for('home') }}">
+        <i class="fa-solid fa-microscope"></i>
+        <span>Malaria Prediction System</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+        </ul>
+        <div class="nav-actions">
+          {% if logged_in %}
+            <a href="{{ url_for('welcome') }}" class="nav-dashboard">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="nav-login">Sign In</a>
+            <a href="{{ url_for('register') }}" class="nav-register">Create Account</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    {% include "_notifications.html" %}
+
+    <main>
+      <!-- Hero: the navy overlay fades smoothly into the photograph on the right. -->
+      <section class="hero">
+        <div class="hero-image-slot">
+          <img src="{{ url_for('static', filename='images/malaria-hero.webp') }}" alt="Close-up photograph of a mosquito feeding on human skin" />
+        </div>
+        <div class="hero-gradient" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fa-solid fa-shield-virus"></i> AI-POWERED SCREENING TOOL</div>
+          <h1>Know Your Malaria Risk in Seconds</h1>
+          <p>
+            Answer a few questions about symptoms and exposure history. The system
+            provides a machine-learning risk estimate to help guide your next step.
+          </p>
+          <div class="hero-buttons">
+            <a href="{{ url_for('predict_form') if logged_in else url_for('login') }}" class="btn-primary">
+              Start Prediction <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#how-it-works" class="btn-secondary">How It Works</a>
+          </div>
+          <div class="hero-note"><i class="fa-solid fa-circle-info"></i> A screening estimate only — not a medical diagnosis.</div>
+        </div>
+      </section>
+
+      <section class="steps-section" id="how-it-works">
+        <p class="section-eyebrow">SIMPLE PROCESS</p>
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3>Answer Questions</h3>
+            <p>Provide basic information about age, symptoms, and exposure history.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3>Model Predicts</h3>
+            <p>The trained machine-learning model analyses the information provided.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3>Review Your Result</h3>
+            <p>View the estimated risk and guidance on what to do next.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Fast &amp; Easy</h3>
+            <p>Complete the screening questions in a few simple steps.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-brain"></i></div>
+            <h3>Machine Learning</h3>
+            <p>Uses a trained model to estimate malaria risk from submitted information.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3>Health Awareness</h3>
+            <p>Encourages timely testing and informed conversations with health workers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2>Ready to check your risk?</h2>
+        <p>Start the screening process and review your estimated result.</p>
+        <a href="{{ url_for('predict_form') if logged_in else url_for('login') }}" class="btn-primary">
+          Start Prediction <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Malaria Prediction System · For awareness and screening support only.</p>
+    </footer>
+  </body>
+</html>

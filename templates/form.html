@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Information - Malaria Prediction System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fa-solid fa-microscope"></i>
+        <span>Malaria Prediction System</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#">About</a></li>
+        {% if logged_in %}
+        <li><a href="/logout" class="nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    {% include "_notifications.html" %}
+
+    <div class="container">
+      <div class="card-container">
+        <h2 class="form-title">Patient Information</h2>
+        <p class="form-subtitle">
+          Please fill in the details below. This gives a risk estimate to help
+          decide on testing. It is not a diagnosis.
+        </p>
+
+        {% if error %}
+        <p class="form-error">{{ error }}</p>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+
+          <!-- ===== Personal Info ===== -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="form-section-icon"><i class="fa-solid fa-user"></i></span>
+              <h3>Personal Info</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age (years)</label>
+                <input type="number" name="age" min="0" max="100" placeholder="Enter age" required />
+              </div>
+
+              <div class="form-group">
+                <label>Sex</label>
+                <select name="sex" required>
+                  <option value="" disabled selected>Select sex</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+
+              {% if uses_location %}
+              <div class="form-group">
+                <label>Location</label>
+                <select name="location" required>
+                  <option value="" disabled selected>Select location</option>
+                  {% for loc in locations %}
+                  <option value="{{ loc }}">{{ loc }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
+
+              <div class="form-group">
+                <label>Pregnancy status</label>
+                <select name="pregnant" required>
+                  <option value="" disabled selected>Select status</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Exposure History ===== -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="form-section-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+              <h3>Exposure History</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Previous malaria episodes</label>
+                <input type="number" name="previous_malaria_episodes" min="0" placeholder="Enter number" required />
+              </div>
+
+              {% for name, label in [
+                ("travel_history_endemic_area", "Travel history to endemic area"),
+                ("bed_net_use", "Bed-net use"),
+                ("irs_spraying", "IRS spraying exposure")
+              ] %}
+              <div class="form-group">
+                <label>{{ label }}</label>
+                <select name="{{ name }}" required>
+                  <option value="" disabled selected>Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- ===== Symptoms ===== -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="form-section-icon"><i class="fa-solid fa-stethoscope"></i></span>
+              <h3>Symptoms</h3>
+            </div>
+            <div class="form-grid">
+              {% for name, label in [
+                ("fever", "Fever"),
+                ("chills_rigors", "Chills rigors"),
+                ("headache", "Headache"),
+                ("night_sweats", "Night sweats"),
+                ("nausea_vomiting", "Nausea vomiting"),
+                ("diarrhea", "Diarrhea"),
+                ("cough", "Cough"),
+                ("abdominal_pain", "Abdominal pain"),
+                ("altered_consciousness", "Altered consciousness"),
+                ("seizures", "Seizures")
+              ] %}
+              <div class="form-group">
+                <label>{{ label }}</label>
+                <select name="{{ name }}" required>
+                  <option value="" disabled selected>Select option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center">
+              Predict Malaria
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
